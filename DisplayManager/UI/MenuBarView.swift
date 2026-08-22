@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarView: View {
     @ObservedObject var service: BrightnessSyncService
     @State private var draftBrightness: [CGDirectDisplayID: Double] = [:]
+    @State private var showingSyncHelp = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -18,7 +19,21 @@ struct MenuBarView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Toggle("Sync with MacBook brightness", isOn: $service.syncEnabled)
+            HStack(spacing: 6) {
+                Toggle("Sync with MacBook brightness", isOn: $service.syncEnabled)
+                Button {
+                    showingSyncHelp.toggle()
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .help("How sync and F1/F2 work")
+                .popover(isPresented: $showingSyncHelp, arrowEdge: .bottom) {
+                    SyncHelpPopover()
+                }
+            }
 
             Divider()
 
@@ -49,21 +64,13 @@ struct MenuBarView: View {
 
             if !service.accessibilityTrusted {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Keyboard brightness keys (F1/F2) can control external monitors too.")
-                        .font(.system(size: 11))
-                        .foregroundStyle(.secondary)
-                    Text("Grant Accessibility, then keys adjust whichever display your cursor is on — and sync keeps externals matched.")
+                    Text("Optional: grant Accessibility to use F1/F2 on external monitors when sync is off.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                     Button("Enable Keyboard Brightness Keys") {
                         service.requestAccessibility()
                     }
                 }
-            } else {
-                Text("F1/F2 adjust the display under your cursor (MacBook or external). With sync on, all DDC monitors follow.")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
 
             HStack {
@@ -108,5 +115,46 @@ struct MenuBarView: View {
             }
         }
         draftBrightness = next
+    }
+}
+
+private struct SyncHelpPopover: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("How Sync & F1 / F2 Work")
+                .font(.system(size: 13, weight: .semibold))
+
+            Group {
+                helpRow(
+                    title: "Sync ON",
+                    body: "Press F1 / F2 (brightness keys) as usual. macOS changes your MacBook brightness, and Display Manager automatically mirrors that level to every connected external monitor."
+                )
+                helpRow(
+                    title: "Turning Sync ON",
+                    body: "All displays snap to the brightness of the screen under your cursor. If that display can’t be read, your MacBook brightness is used instead."
+                )
+                helpRow(
+                    title: "Sync OFF",
+                    body: "F1 / F2 only control the display under your cursor. To drive external monitors with the keys, grant Accessibility permission."
+                )
+                helpRow(
+                    title: "Sliders",
+                    body: "Use the menu sliders anytime. With sync on, moving any slider keeps MacBook and externals aligned."
+                )
+            }
+        }
+        .padding(14)
+        .frame(width: 280)
+    }
+
+    private func helpRow(title: String, body: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(title)
+                .font(.system(size: 11, weight: .semibold))
+            Text(body)
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }

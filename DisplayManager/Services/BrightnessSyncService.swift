@@ -13,7 +13,12 @@ private let systemHasPoweredOnMessage: UInt32 = 0xE0000320
 final class BrightnessSyncService: ObservableObject {
     @Published private(set) var displays: [DisplayDevice] = []
     @Published var syncEnabled: Bool = UserDefaults.standard.object(forKey: "syncEnabled") as? Bool ?? true {
-        didSet { UserDefaults.standard.set(syncEnabled, forKey: "syncEnabled") }
+        didSet {
+            UserDefaults.standard.set(syncEnabled, forKey: "syncEnabled")
+            if syncEnabled {
+                applySyncFromCursorOrMac()
+            }
+        }
     }
     @Published var launchAtLogin: Bool = LoginItemManager.isEnabled {
         didSet { LoginItemManager.setEnabled(launchAtLogin) }
@@ -104,6 +109,7 @@ final class BrightnessSyncService: ObservableObject {
         displays[index].ddcAvailable = true
         writer.setBrightness(displayID, value: clamped, continuous: isDraggingSlider || fromUser)
 
+        // Lockstep: user moved an external slider while sync is on — update MacBook too.
         if fromUser, syncEnabled, !applyingSync {
             if let builtinID = BuiltInBrightness.builtInDisplayID() {
                 _ = BuiltInBrightness.set(builtinID, value: clamped)
@@ -116,11 +122,67 @@ final class BrightnessSyncService: ObservableObject {
     }
 
     func adjustFocusedDisplay(by delta: Double) {
+        // Sync on: keys are handled by macOS; polling mirrors externals (see MediaKeyMonitor).
+        guard !syncEnabled else { return }
+
         let targetID = focusedDisplayID()
         guard let device = displays.first(where: { $0.id == targetID }) else { return }
-        let next = max(0, min(1, device.brightness + delta))
+        let current = liveBrightness(for: targetID) ?? device.brightness
+        let next = max(0, min(1, current + delta))
         setBrightness(for: targetID, value: next, fromUser: true)
         OSDController.shared.show(brightness: next, title: device.name)
+    }
+
+    /// When sync is turned on, align all displays to the cursor display (or Mac if unavailable).
+    func applySyncFromCursorOrMac() {
+        let source = syncSourceBrightness()
+        applyUnifiedBrightness(source, mirrorExternals: true, continuous: false)
+    }
+
+    /// Live brightness for a display — avoids stale UI state zeroing the MacBook.
+    func liveBrightness(for displayID: CGDirectDisplayID) -> Double? {
+        guard let device = displays.first(where: { $0.id == displayID }) else { return nil }
+        if device.kind == .builtIn || device.supportsNativeBrightness {
+            return BuiltInBrightness.get(displayID)
+        }
+        if device.ddcAvailable {
+            return ddc.getBrightness(displayID)
+        }
+        return nil
+    }
+
+    private func syncSourceBrightness() -> Double {
+        let focusedID = focusedDisplayID()
+        if let live = liveBrightness(for: focusedID) {
+            return live
+        }
+        // Fallback: UI-tracked level for the focused display (avoid DDC read failure → wrong sync).
+        if let device = displays.first(where: { $0.id == focusedID }), device.brightness > 0 {
+            return device.brightness
+        }
+        if let builtinID = BuiltInBrightness.builtInDisplayID(),
+           let mac = BuiltInBrightness.get(builtinID) {
+            return mac
+        }
+        return lastBuiltInBrightness ?? 0.5
+    }
+
+    private func applyUnifiedBrightness(_ value: Double, mirrorExternals: Bool, continuous: Bool) {
+        let clamped = max(0, min(1, value))
+        applyingSync = true
+        defer { applyingSync = false }
+
+        if let builtinID = BuiltInBrightness.builtInDisplayID() {
+            _ = BuiltInBrightness.set(builtinID, value: clamped)
+            lastBuiltInBrightness = clamped
+            if let index = displays.firstIndex(where: { $0.id == builtinID }) {
+                displays[index].brightness = clamped
+            }
+        }
+
+        if mirrorExternals {
+            mirrorToExternals(clamped, continuous: continuous)
+        }
     }
 
     func scheduleMirror(to value: Double) {

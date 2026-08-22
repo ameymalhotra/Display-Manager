@@ -2,14 +2,14 @@ import AppKit
 import ApplicationServices
 import Foundation
 
-/// Intercepts system brightness media keys when Accessibility is granted.
+/// Intercepts brightness keys when sync is off (to control externals).
+/// When sync is on, events pass through to macOS — polling mirrors to externals.
 final class MediaKeyMonitor: @unchecked Sendable {
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private weak var service: BrightnessSyncService?
-    private let step: Double = 1.0 / 64.0
+    private let step: Double = 1.0 / 16.0
 
-    // NX_KEYTYPE_BRIGHTNESS_UP / DOWN
     private let brightnessUp = 2
     private let brightnessDown = 1
 
@@ -25,7 +25,6 @@ final class MediaKeyMonitor: @unchecked Sendable {
         stop()
         guard AXIsProcessTrusted() else { return }
 
-        // NSEvent.EventType.systemDefined == 14 (NX_SYSDEFINED)
         let systemDefinedType = CGEventType(rawValue: 14)!
         let mask = CGEventMask(1 << systemDefinedType.rawValue)
         let refcon = Unmanaged.passUnretained(self).toOpaque()
@@ -86,19 +85,20 @@ final class MediaKeyMonitor: @unchecked Sendable {
             return Unmanaged.passUnretained(event)
         }
 
-        if keyCode == brightnessUp {
-            Task { @MainActor in
-                self.service?.adjustFocusedDisplay(by: self.step)
-            }
-            return nil
-        }
-        if keyCode == brightnessDown {
-            Task { @MainActor in
-                self.service?.adjustFocusedDisplay(by: -self.step)
-            }
-            return nil
+        guard keyCode == brightnessUp || keyCode == brightnessDown else {
+            return Unmanaged.passUnretained(event)
         }
 
-        return Unmanaged.passUnretained(event)
+        // Sync on: never swallow — macOS adjusts the MacBook, polling mirrors externals.
+        let syncOn = UserDefaults.standard.object(forKey: "syncEnabled") as? Bool ?? true
+        if syncOn {
+            return Unmanaged.passUnretained(event)
+        }
+
+        let delta = keyCode == brightnessUp ? step : -step
+        DispatchQueue.main.async { [weak self] in
+            self?.service?.adjustFocusedDisplay(by: delta)
+        }
+        return nil
     }
 }

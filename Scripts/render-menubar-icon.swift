@@ -65,6 +65,10 @@ func renderMenuBarPNG(size: Int, lineWidth: CGFloat, path: String) throws {
 
     ctx.clear(CGRect(x: 0, y: 0, width: pixels, height: pixels))
 
+    // CGContext origin is bottom-left; flip so the monitor draws upright.
+    ctx.translateBy(x: 0, y: CGFloat(pixels))
+    ctx.scaleBy(x: 1, y: -1)
+
     let inset = CGFloat(pixels) * 0.12
     let drawRect = CGRect(
         x: inset,
