@@ -12,6 +12,7 @@ struct DisplayManagerApp: App {
                 }
         } label: {
             Image("MenuBarIcon")
+                .renderingMode(.original)
         }
         .menuBarExtraStyle(.window)
     }

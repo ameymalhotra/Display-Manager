@@ -49,7 +49,10 @@ struct MenuBarView: View {
 
             if !service.accessibilityTrusted {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Grant Accessibility to control brightness keys.")
+                    Text("Keyboard brightness keys (F1/F2) can control external monitors too.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(.secondary)
+                    Text("Grant Accessibility, then keys adjust whichever display your cursor is on — and sync keeps externals matched.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                     Button("Enable Keyboard Brightness Keys") {
@@ -57,9 +60,10 @@ struct MenuBarView: View {
                     }
                 }
             } else {
-                Text("Brightness keys adjust the display under the pointer.")
+                Text("F1/F2 adjust the display under your cursor (MacBook or external). With sync on, all DDC monitors follow.")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             HStack {
