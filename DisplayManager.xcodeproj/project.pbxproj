@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		015CB1686A0A1F5689190E6C /* BuiltInBrightness.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97500DFC878F517FA9432CB /* BuiltInBrightness.swift */; };
 		189255610030775621912228 /* DDCController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69EE836B7777A243DD4C105D /* DDCController.swift */; };
-		44E20B5444CF66314AC1DAC2 /* MenuBarDisplayIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B1C4F61A85160E76112A3C /* MenuBarDisplayIcon.swift */; };
 		4BF2FD701B4137B9813C7BD7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D86543F5C777E5DEFFFD9342 /* Assets.xcassets */; };
 		4EDB95138343CBD6362A999D /* BrightnessSliderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C55BDA0C8BD94F9071A5FE17 /* BrightnessSliderRow.swift */; };
 		55EB889D79E4D87837C0F6CF /* DisplayEnumerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD19AB223CB8CD09063E0115 /* DisplayEnumerator.swift */; };
@@ -20,6 +19,7 @@
 		BF968B8E5588D2341A6FF59E /* SmoothDDCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46E7B7CEA4AE08384E6772E /* SmoothDDCWriter.swift */; };
 		CB55C69AF436D633FC1E1D76 /* OSDWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBCC060488F21D04952FCBE /* OSDWindow.swift */; };
 		F01744A089C9CBF486A69549 /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1709F70BA3B97A186881867B /* LoginItemManager.swift */; };
+		F670005731CD76B8D074393F /* DisplayOutlineShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = E767472A9AF5D7BC9CB39C68 /* DisplayOutlineShape.swift */; };
 		FAF3614A2E1F1BA12389A1F1 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3F1C5F5228EF6108985AA5 /* MenuBarView.swift */; };
 /* End PBXBuildFile section */
 
@@ -29,7 +29,6 @@
 		1C2EF0AE7B08A1298DCF6A2F /* MediaKeyMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaKeyMonitor.swift; sourceTree = "<group>"; };
 		1DBCC060488F21D04952FCBE /* OSDWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSDWindow.swift; sourceTree = "<group>"; };
 		21047B04C45A9BF2B67A9A91 /* DisplayDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayDevice.swift; sourceTree = "<group>"; };
-		53B1C4F61A85160E76112A3C /* MenuBarDisplayIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarDisplayIcon.swift; sourceTree = "<group>"; };
 		69EE836B7777A243DD4C105D /* DDCController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCController.swift; sourceTree = "<group>"; };
 		6BB6ED929E1F7E636ED13A83 /* BrightnessSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessSyncService.swift; sourceTree = "<group>"; };
 		754919EEBC54ACB0C4CB0DBE /* DisplayManagerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayManagerApp.swift; sourceTree = "<group>"; };
@@ -38,6 +37,7 @@
 		C55BDA0C8BD94F9071A5FE17 /* BrightnessSliderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessSliderRow.swift; sourceTree = "<group>"; };
 		C97500DFC878F517FA9432CB /* BuiltInBrightness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInBrightness.swift; sourceTree = "<group>"; };
 		D86543F5C777E5DEFFFD9342 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E767472A9AF5D7BC9CB39C68 /* DisplayOutlineShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayOutlineShape.swift; sourceTree = "<group>"; };
 		F46E7B7CEA4AE08384E6772E /* SmoothDDCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmoothDDCWriter.swift; sourceTree = "<group>"; };
 		FC3F1C5F5228EF6108985AA5 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -85,7 +85,7 @@
 			isa = PBXGroup;
 			children = (
 				C55BDA0C8BD94F9071A5FE17 /* BrightnessSliderRow.swift */,
-				53B1C4F61A85160E76112A3C /* MenuBarDisplayIcon.swift */,
+				E767472A9AF5D7BC9CB39C68 /* DisplayOutlineShape.swift */,
 				FC3F1C5F5228EF6108985AA5 /* MenuBarView.swift */,
 				1DBCC060488F21D04952FCBE /* OSDWindow.swift */,
 			);
@@ -190,9 +190,9 @@
 				AAF7CA86EC2A4D6AF30CE37F /* DisplayDevice.swift in Sources */,
 				55EB889D79E4D87837C0F6CF /* DisplayEnumerator.swift in Sources */,
 				A073625F8410E885A1F3C502 /* DisplayManagerApp.swift in Sources */,
+				F670005731CD76B8D074393F /* DisplayOutlineShape.swift in Sources */,
 				F01744A089C9CBF486A69549 /* LoginItemManager.swift in Sources */,
 				A7395A9C58E5DDDD37AA7944 /* MediaKeyMonitor.swift in Sources */,
-				44E20B5444CF66314AC1DAC2 /* MenuBarDisplayIcon.swift in Sources */,
 				FAF3614A2E1F1BA12389A1F1 /* MenuBarView.swift in Sources */,
 				CB55C69AF436D633FC1E1D76 /* OSDWindow.swift in Sources */,
 				BF968B8E5588D2341A6FF59E /* SmoothDDCWriter.swift in Sources */,
