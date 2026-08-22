@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		015CB1686A0A1F5689190E6C /* BuiltInBrightness.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97500DFC878F517FA9432CB /* BuiltInBrightness.swift */; };
+		189255610030775621912228 /* DDCController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69EE836B7777A243DD4C105D /* DDCController.swift */; };
+		4BF2FD701B4137B9813C7BD7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D86543F5C777E5DEFFFD9342 /* Assets.xcassets */; };
+		4EDB95138343CBD6362A999D /* BrightnessSliderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C55BDA0C8BD94F9071A5FE17 /* BrightnessSliderRow.swift */; };
+		55EB889D79E4D87837C0F6CF /* DisplayEnumerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD19AB223CB8CD09063E0115 /* DisplayEnumerator.swift */; };
+		712E3F4C374400B9D41C5048 /* BrightnessSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB6ED929E1F7E636ED13A83 /* BrightnessSyncService.swift */; };
+		A073625F8410E885A1F3C502 /* DisplayManagerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754919EEBC54ACB0C4CB0DBE /* DisplayManagerApp.swift */; };
+		A7395A9C58E5DDDD37AA7944 /* MediaKeyMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C2EF0AE7B08A1298DCF6A2F /* MediaKeyMonitor.swift */; };
+		AAF7CA86EC2A4D6AF30CE37F /* DisplayDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21047B04C45A9BF2B67A9A91 /* DisplayDevice.swift */; };
+		BF968B8E5588D2341A6FF59E /* SmoothDDCWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F46E7B7CEA4AE08384E6772E /* SmoothDDCWriter.swift */; };
+		CB55C69AF436D633FC1E1D76 /* OSDWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DBCC060488F21D04952FCBE /* OSDWindow.swift */; };
+		F01744A089C9CBF486A69549 /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1709F70BA3B97A186881867B /* LoginItemManager.swift */; };
+		FAF3614A2E1F1BA12389A1F1 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC3F1C5F5228EF6108985AA5 /* MenuBarView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		168B3D496E3C8652C030966D /* DisplayManager.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DisplayManager.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1709F70BA3B97A186881867B /* LoginItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift; sourceTree = "<group>"; };
+		1C2EF0AE7B08A1298DCF6A2F /* MediaKeyMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaKeyMonitor.swift; sourceTree = "<group>"; };
+		1DBCC060488F21D04952FCBE /* OSDWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OSDWindow.swift; sourceTree = "<group>"; };
+		21047B04C45A9BF2B67A9A91 /* DisplayDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayDevice.swift; sourceTree = "<group>"; };
+		69EE836B7777A243DD4C105D /* DDCController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCController.swift; sourceTree = "<group>"; };
+		6BB6ED929E1F7E636ED13A83 /* BrightnessSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessSyncService.swift; sourceTree = "<group>"; };
+		754919EEBC54ACB0C4CB0DBE /* DisplayManagerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayManagerApp.swift; sourceTree = "<group>"; };
+		9956366F629E8ED92F184811 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AD19AB223CB8CD09063E0115 /* DisplayEnumerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayEnumerator.swift; sourceTree = "<group>"; };
+		C55BDA0C8BD94F9071A5FE17 /* BrightnessSliderRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrightnessSliderRow.swift; sourceTree = "<group>"; };
+		C97500DFC878F517FA9432CB /* BuiltInBrightness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuiltInBrightness.swift; sourceTree = "<group>"; };
+		D86543F5C777E5DEFFFD9342 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F46E7B7CEA4AE08384E6772E /* SmoothDDCWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmoothDDCWriter.swift; sourceTree = "<group>"; };
+		FC3F1C5F5228EF6108985AA5 /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		32529E52A768CC3BC23057EC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				21047B04C45A9BF2B67A9A91 /* DisplayDevice.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4CF2EB467A6EEAE7266323C7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				168B3D496E3C8652C030966D /* DisplayManager.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		56F8B653DD62DACAF97368B0 = {
+			isa = PBXGroup;
+			children = (
+				E1736D0C6FC1C24C043B0AF0 /* DisplayManager */,
+				4CF2EB467A6EEAE7266323C7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		91837477677A0F0D1CB590FF /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				6BB6ED929E1F7E636ED13A83 /* BrightnessSyncService.swift */,
+				C97500DFC878F517FA9432CB /* BuiltInBrightness.swift */,
+				69EE836B7777A243DD4C105D /* DDCController.swift */,
+				AD19AB223CB8CD09063E0115 /* DisplayEnumerator.swift */,
+				1709F70BA3B97A186881867B /* LoginItemManager.swift */,
+				1C2EF0AE7B08A1298DCF6A2F /* MediaKeyMonitor.swift */,
+				F46E7B7CEA4AE08384E6772E /* SmoothDDCWriter.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B235C2A7842AEC250DC07ACA /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				C55BDA0C8BD94F9071A5FE17 /* BrightnessSliderRow.swift */,
+				FC3F1C5F5228EF6108985AA5 /* MenuBarView.swift */,
+				1DBCC060488F21D04952FCBE /* OSDWindow.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		C5DD02D9E126E8E1D3DB6884 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				754919EEBC54ACB0C4CB0DBE /* DisplayManagerApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		E1736D0C6FC1C24C043B0AF0 /* DisplayManager */ = {
+			isa = PBXGroup;
+			children = (
+				D86543F5C777E5DEFFFD9342 /* Assets.xcassets */,
+				9956366F629E8ED92F184811 /* Info.plist */,
+				C5DD02D9E126E8E1D3DB6884 /* App */,
+				32529E52A768CC3BC23057EC /* Models */,
+				91837477677A0F0D1CB590FF /* Services */,
+				B235C2A7842AEC250DC07ACA /* UI */,
+			);
+			path = DisplayManager;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8DC9349886DD2ED2E04D0716 /* DisplayManager */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6CF5862513C9B2BEBA53614B /* Build configuration list for PBXNativeTarget "DisplayManager" */;
+			buildPhases = (
+				1EE98C6EEB9A8338E9ED189D /* Sources */,
+				C1B1CC028711E20F7CA55DC6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DisplayManager;
+			packageProductDependencies = (
+			);
+			productName = DisplayManager;
+			productReference = 168B3D496E3C8652C030966D /* DisplayManager.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		046FE11FF44A4596CFA5EC70 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					8DC9349886DD2ED2E04D0716 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8BB37C737F27FC62ABF014E0 /* Build configuration list for PBXProject "DisplayManager" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 56F8B653DD62DACAF97368B0;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8DC9349886DD2ED2E04D0716 /* DisplayManager */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C1B1CC028711E20F7CA55DC6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BF2FD701B4137B9813C7BD7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1EE98C6EEB9A8338E9ED189D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EDB95138343CBD6362A999D /* BrightnessSliderRow.swift in Sources */,
+				712E3F4C374400B9D41C5048 /* BrightnessSyncService.swift in Sources */,
+				015CB1686A0A1F5689190E6C /* BuiltInBrightness.swift in Sources */,
+				189255610030775621912228 /* DDCController.swift in Sources */,
+				AAF7CA86EC2A4D6AF30CE37F /* DisplayDevice.swift in Sources */,
+				55EB889D79E4D87837C0F6CF /* DisplayEnumerator.swift in Sources */,
+				A073625F8410E885A1F3C502 /* DisplayManagerApp.swift in Sources */,
+				F01744A089C9CBF486A69549 /* LoginItemManager.swift in Sources */,
+				A7395A9C58E5DDDD37AA7944 /* MediaKeyMonitor.swift in Sources */,
+				FAF3614A2E1F1BA12389A1F1 /* MenuBarView.swift in Sources */,
+				CB55C69AF436D633FC1E1D76 /* OSDWindow.swift in Sources */,
+				BF968B8E5588D2341A6FF59E /* SmoothDDCWriter.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		318EA5F0E8F0027FEB2A6CA7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DisplayManager/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Display Manager";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.displaymanager.app;
+				PRODUCT_NAME = DisplayManager;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		8BA5FBE8F43904224D5C4063 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A13A9A54B85D30A2200823DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		EB3AAA2855D3722DE050AAE9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DisplayManager/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Display Manager";
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.displaymanager.app;
+				PRODUCT_NAME = DisplayManager;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6CF5862513C9B2BEBA53614B /* Build configuration list for PBXNativeTarget "DisplayManager" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EB3AAA2855D3722DE050AAE9 /* Debug */,
+				318EA5F0E8F0027FEB2A6CA7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8BB37C737F27FC62ABF014E0 /* Build configuration list for PBXProject "DisplayManager" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8BA5FBE8F43904224D5C4063 /* Debug */,
+				A13A9A54B85D30A2200823DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 046FE11FF44A4596CFA5EC70 /* Project object */;
+}

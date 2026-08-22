@@ -1,0 +1,31 @@
+name: DisplayManager
+options:
+  bundleIdPrefix: com.displaymanager
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  DisplayManager:
+    type: application
+    platform: macOS
+    sources:
+      - path: DisplayManager
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.displaymanager.app
+        PRODUCT_NAME: DisplayManager
+        INFOPLIST_FILE: DisplayManager/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_STYLE: Automatic
+        COMBINE_HIDPI_IMAGES: true
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: YES
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: Display Manager
