@@ -11,8 +11,7 @@ struct DisplayManagerApp: App {
                     service.refreshAccessibilityStatus()
                 }
         } label: {
-            Image("MenuBarIcon")
-                .renderingMode(.original)
+            MenuBarDisplayIcon()
         }
         .menuBarExtraStyle(.window)
     }
