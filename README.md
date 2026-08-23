@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ameymalhotra/Display-Manager/releases"><img src="https://img.shields.io/badge/download-DMG-blue" alt="Download DMG" /></a>
+  <a href="https://github.com/ameymalhotra/Display-Manager/releases"><img src="https://img.shields.io/badge/download-Release-blue" alt="Download Release" /></a>
   <img src="https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey" alt="macOS 14+" />
   <img src="https://img.shields.io/badge/chip-Apple%20Silicon-black" alt="Apple Silicon" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
@@ -60,32 +60,37 @@ If you’re unsure, search your monitor model’s manual for **“DDC/CI”**.
 
 ---
 
-## Install (DMG)
+## Install
 
-The easiest way to install Display Manager is from the **DMG file** on the [Releases](https://github.com/ameymalhotra/Display-Manager/releases) page.
+Download **`DisplayManager-x.x.x.zip`** from the [Releases](https://github.com/ameymalhotra/Display-Manager/releases) page.
 
-### Step 1 — Download
+### Steps
 
-1. Open **[GitHub Releases](https://github.com/ameymalhotra/Display-Manager/releases)** for this repo.
-2. Download the latest **`DisplayManager-x.x.x.dmg`** file.
+1. Download **`DisplayManager-1.0.0.zip`** from [Releases](https://github.com/ameymalhotra/Display-Manager/releases/tag/v1.0.0).
+2. Double-click the zip to extract **DisplayManager.app** (about 1–2 MB — that size is normal).
+3. Drag **DisplayManager.app** into your **Applications** folder.
+4. Open it the first time like this (important — see below):
+   - **Right-click** (or Control-click) **DisplayManager.app**
+   - Choose **Open**
+   - Click **Open** again in the dialog
 
-### Step 2 — Open the DMG
+macOS may warn that the app “cannot be verified” or “may contain malware.” That happens because this release is **not signed with an Apple Developer ID** yet. It is safe if you downloaded it from this GitHub repo.
 
-1. Double-click the downloaded `.dmg` file.
-2. A Finder window opens showing **DisplayManager.app** and a shortcut to **Applications**.
+If you already double-clicked and got blocked:
 
-### Step 3 — Install the app
+1. Open **System Settings → Privacy & Security**
+2. Scroll down to the message about DisplayManager
+3. Click **Open Anyway**
+4. Confirm with your password / Touch ID
 
-1. Drag **DisplayManager.app** into the **Applications** folder.
-2. Eject the DMG (right-click → Eject, or drag it off the desktop).
+Or clear the quarantine flag in Terminal:
 
-### Step 4 — First launch
-
-1. Open **Applications** and double-click **DisplayManager**.
-2. If macOS shows *“DisplayManager cannot be opened because the developer cannot be verified”*:
-   - Open **System Settings → Privacy & Security**
-   - Click **Open Anyway** next to the Display Manager message
-   - Confirm when prompted
+```bash
+xattr -cr ~/Downloads/DisplayManager.app
+# or if you already moved it:
+xattr -cr /Applications/DisplayManager.app
+open /Applications/DisplayManager.app
+```
 
 The app runs from the **menu bar** (monitor icon). It does not appear in the Dock.
 
@@ -138,6 +143,8 @@ After that, **F1 / F2 adjust whichever display your cursor is over** — MacBook
 | Two identical monitors, wrong brightness on one | Unplug and replug; the app matches displays by serial number |
 | Keyboard keys don’t affect externals | Grant Accessibility permission and relaunch |
 | App not in menu bar after install | Launch from Applications; check the monitor icon near the clock |
+| “Malware” / cannot verify developer | Right-click → Open, or System Settings → Privacy & Security → Open Anyway (unsigned release) |
+| Zip seems too small (~1.2 MB) | Expected — this is a small native menu-bar app |
 
 ---
 
@@ -163,7 +170,7 @@ MacBook brightness change (keys / Control Center)
 
 ## Build from source (developers)
 
-If you prefer to build locally instead of using the DMG:
+If you prefer to build locally instead of downloading the zip:
 
 ```bash
 git clone https://github.com/ameymalhotra/Display-Manager.git
@@ -174,15 +181,18 @@ chmod +x install.sh
 
 This compiles a Release build and installs to `~/Applications/DisplayManager.app`.
 
-### Create a DMG for release
+### Package a release zip
 
 ```bash
-chmod +x Scripts/build-dmg.sh
-./Scripts/build-dmg.sh 1.0.0
-# Output: build/DisplayManager-1.0.0.dmg
+xcodebuild -project DisplayManager.xcodeproj -scheme DisplayManager \
+  -configuration Release -derivedDataPath ./DerivedData build
+mkdir -p build
+ditto -c -k --keepParent \
+  DerivedData/Build/Products/Release/DisplayManager.app \
+  build/DisplayManager-1.0.0.zip
 ```
 
-Upload the `.dmg` to [GitHub Releases](https://github.com/ameymalhotra/Display-Manager/releases).
+Upload the `.zip` to [GitHub Releases](https://github.com/ameymalhotra/Display-Manager/releases).
 
 ---
 
